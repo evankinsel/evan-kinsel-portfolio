@@ -71,7 +71,7 @@
     .hero-aside { padding-left: 25px; border-left: 1px solid var(--line); }
     .hero-aside .headshot { display: block; width: 150px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 24px; border-radius: 6px; border: 1px solid var(--line); }
     .hero-aside .eyebrow { margin-bottom: 10px; color: var(--accent-dark); }
-    .hero-aside h2 { font-family: var(--serif); font-size: 25px; line-height: 1.2; margin-bottom: 9px; }
+    .hero-aside h2 { font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 9px; }
     .hero-aside p:last-child { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 0; }
     .honor-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .honor-strip strong { color: var(--ink); font-weight: 550; }
@@ -79,7 +79,7 @@
     main > section:not(.hero) + section { border-top: 1px solid var(--line); }
     .section-head { display: grid; grid-template-columns: 155px minmax(0,1fr); align-items: start; gap: 32px; margin-bottom: 36px; }
     .section-label { margin: 10px 0 0; }
-    h2 { margin-bottom: 12px; font-family: var(--serif); font-size: clamp(35px, 4.8vw, 49px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
+    h2 { margin-bottom: 12px; font-family: var(--sans); font-size: clamp(30px, 4.2vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; }
     .section-lede { max-width: 680px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
     .section-head.split { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: end; gap: 40px; margin-bottom: 30px; }
     .section-head.split h2 { margin: 0; font-family: var(--sans); font-size: clamp(32px, 4.4vw, 44px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
@@ -101,13 +101,13 @@
     .callout { display: block; margin-top: 14px; color: var(--accent-dark); font-size: 14px; font-weight: 550; line-height: 1.6; }
     .work-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 45px; align-items: start; }
     .work-item { padding-top: 23px; border-top: 1px solid var(--line); }
-    .work-item h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
+    .work-item h3 { margin-bottom: 9px; font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
     .work-item h4 { margin: 24px 0 8px; font-size: 14px; font-weight: 650; }
     .work-meta { margin-bottom: 19px; color: var(--muted); font-size: 14px; }
     .body-copy { color: var(--muted); font-size: 16px; line-height: 1.8; }
     .fact-line { display: flex; flex-wrap: wrap; gap: 18px; margin: 25px 0; padding-block: 17px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .fact { flex: 1 1 130px; }
-    .fact strong { display: block; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.04em; }
+    .fact strong { display: block; font-family: var(--sans); font-size: 32px; font-weight: 700; letter-spacing: -.03em; }
     .fact span { color: var(--muted); font-size: 13px; }
     details { margin-top: 18px; border-top: 1px solid var(--line); }
     summary { padding: 13px 0; cursor: pointer; font-size: 14px; font-weight: 550; }
@@ -128,7 +128,7 @@
     .workflow b { color: var(--accent); font-size: 17px; font-weight: 400; }
     .project-list { border-top: 1px solid var(--line); }
     .project { display: grid; grid-template-columns: 180px minmax(0,1fr) auto; gap: 25px; align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line); }
-    .project h3 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.03em; }
+    .project h3 { margin: 0; font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
     .project p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
     .project a { font-size: 14px; white-space: nowrap; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; }
@@ -136,13 +136,13 @@
     .tags span + span::before { content: "·"; margin-right: 12px; color: var(--accent); }
     .summit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
     .summit { padding-top: 22px; border-top: 1px solid var(--line); }
-    .summit h3 { margin-bottom: 10px; font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
+    .summit h3 { margin-bottom: 10px; font-family: var(--sans); font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
     .summit .summit-meta { margin-bottom: 14px; color: var(--ink); font-size: 14px; }
     .summit p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
     .summit .eyebrow { font-size: 11px; margin-bottom: 13px; }
     .background { display: grid; grid-template-columns: 155px minmax(0,1fr); gap: 32px; border-top: 1px solid var(--line); }
     .background-group { padding-block: 23px; border-bottom: 1px solid var(--line); }
-    .background-group h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 25px; font-weight: 400; letter-spacing: -.025em; }
+    .background-group h3 { margin-bottom: 9px; font-family: var(--sans); font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
     .background-group p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
     .skills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px; margin-top: 23px; }
     .skill-group { padding-top: 13px; border-top: 1px solid var(--line); }
