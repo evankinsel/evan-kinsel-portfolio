@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1b18" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://evankinsel.github.io/evan-kinsel-portfolio/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="Evan Kinsel’s engineering portfolio: hardware development, systems integration, testing, prototype manufacturing, and research. Applied Physics and Dual-Degree Engineering at Morehouse College.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://evankinsel.github.io/evan-kinsel-portfolio/">
+  <meta property="og:image" content="https://evankinsel.github.io/evan-kinsel-portfolio/og-image.png">
+  <meta property="og:image:alt" content="Evan Kinsel, hardware, sensing and systems engineering">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Evan Kinsel | Hardware & Systems Engineering">
   <meta property="og:description" content="Engineering experience, research, and independent hardware projects.">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Evan Kinsel","url":"https://evankinsel.github.io/evan-kinsel-portfolio/","image":"https://evankinsel.github.io/evan-kinsel-portfolio/evan-kinsel-headshot.webp","jobTitle":"Incoming Systems Engineering Intern","worksFor":{"@type":"Organization","name":"General Dynamics Mission Systems"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Morehouse College"},"knowsAbout":["Hardware engineering","Systems engineering","Quantum optics","Magnetometry","Test and validation"],"sameAs":["https://github.com/evankinsel","https://www.linkedin.com/in/EvanKinsel"]}
+  </script>
   <title>Evan Kinsel | Hardware & Systems Engineering</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: light dark;
       --paper: #faf8f4;
       --ink: #292824;
       --muted: #64615a;
@@ -21,39 +32,48 @@
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --page: 1060px;
     }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #1c1b18; --ink: #ece8df; --muted: #a8a399; --line: #38362f; --accent: #d98466; --accent-dark: #e8a088; }
+      .button:hover { color: #1c1b18; }
+      .poster { box-shadow: none; }
+      .hero-aside .headshot { filter: brightness(.94); }
+    }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-underline-offset: .24em; transition: color .18s ease; }
     a:hover { color: var(--accent); }
     a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
     img { max-width: 100%; height: auto; }
     .wrap { width: min(calc(100% - 64px), var(--page)); margin-inline: auto; }
-    .topbar { background: var(--paper); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; border-bottom: 1px solid var(--line); }
+    .skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 9px 14px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 13px; }
+    .skip:focus { top: 12px; }
+    .topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; border-bottom: 1px solid var(--line); }
     .brand { text-decoration: none; font-family: var(--serif); font-size: 23px; letter-spacing: -.04em; white-space: nowrap; }
     .brand span { color: var(--accent); }
-    .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 25px; font-size: 13px; }
+    .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 25px; font-size: 14px; }
+    .nav a[href$="resume.pdf" i] { color: var(--accent); font-weight: 550; }
     .nav a { text-decoration: none; color: var(--muted); }
     .nav a:hover { color: var(--accent); }
     .hero { display: grid; grid-template-columns: minmax(0,1fr) 230px; align-items: center; gap: 54px; padding-block: 105px 70px; }
-    .eyebrow, .section-label { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow, .section-label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
     .eyebrow { margin: 0 0 17px; }
     h1, h2, h3, h4, p { margin-top: 0; }
     h1 { margin-bottom: 17px; font-family: var(--serif); font-size: clamp(56px, 8vw, 100px); font-weight: 400; letter-spacing: -.065em; line-height: .99; }
     .hero-role { margin-bottom: 24px; font-size: clamp(19px, 2.4vw, 25px); font-weight: 450; line-height: 1.4; letter-spacing: -.025em; }
-    .intro { max-width: 620px; margin-bottom: 22px; color: var(--muted); font-size: 17px; line-height: 1.8; }
-    .hero-meta { margin-bottom: 30px; color: var(--muted); font-size: 13px; }
+    .intro { max-width: 620px; margin-bottom: 22px; color: var(--muted); font-size: 18px; line-height: 1.8; }
+    .hero-meta { margin-bottom: 30px; color: var(--muted); font-size: 14px; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-    .button { display: inline-flex; align-items: center; gap: 14px; padding: 12px 19px; border-radius: 7px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 550; text-decoration: none; transition: background .18s ease, transform .18s ease; }
+    .button { display: inline-flex; align-items: center; gap: 14px; padding: 12px 19px; border-radius: 7px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 550; text-decoration: none; transition: background .18s ease, transform .18s ease; }
     .button:hover { background: var(--accent-dark); color: white; transform: translateY(-2px); }
-    .quiet-link { font-size: 13px; }
+    .quiet-link { font-size: 14px; }
     .hero-aside { padding-left: 25px; border-left: 1px solid var(--line); }
-    .hero-aside .orbit { display: block; width: 115px; height: 100px; margin-bottom: 27px; color: var(--accent); }
+    .hero-aside .headshot { display: block; width: 150px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 24px; border-radius: 6px; border: 1px solid var(--line); }
     .hero-aside .eyebrow { margin-bottom: 10px; color: var(--accent-dark); }
     .hero-aside h2 { font-family: var(--serif); font-size: 25px; line-height: 1.2; margin-bottom: 9px; }
-    .hero-aside p:last-child { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 0; }
-    .honor-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .hero-aside p:last-child { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 0; }
+    .honor-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .honor-strip strong { color: var(--ink); font-weight: 550; }
     section { padding-block: 74px; }
     main > section:not(.hero) + section { border-top: 1px solid var(--line); }
@@ -66,60 +86,68 @@
     .timeline-item:last-child { padding-bottom: 0; }
     .timeline-item::before { position: absolute; top: 6px; left: -29px; width: 9px; height: 9px; border: 2px solid var(--paper); border-radius: 50%; background: #9b978e; content: ""; box-shadow: 0 0 0 1px #9b978e; }
     .timeline-item.incoming::before { background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .timeline-date { color: var(--muted); font-size: 13px; line-height: 1.65; }
-    .timeline-date span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+    .timeline-date { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .timeline-date span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
     .incoming .timeline-date span { color: var(--accent-dark); }
     .timeline-item h3 { margin-bottom: 6px; font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.035em; }
-    .timeline-role { margin-bottom: 11px; color: var(--ink); font-size: 14px; font-weight: 550; }
-    .timeline-item p:not(.timeline-role) { max-width: 650px; margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
-    .callout { display: block; margin-top: 12px; color: var(--accent-dark); font-size: 12px; line-height: 1.6; }
+    .timeline-role { margin-bottom: 11px; color: var(--ink); font-size: 15px; font-weight: 550; }
+    .timeline-item p:not(.timeline-role) { max-width: 650px; margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .callout { display: block; margin-top: 14px; color: var(--accent-dark); font-size: 14px; font-weight: 550; line-height: 1.6; }
     .work-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 45px; align-items: start; }
     .work-item { padding-top: 23px; border-top: 1px solid var(--line); }
     .work-item h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
     .work-item h4 { margin: 24px 0 8px; font-size: 14px; font-weight: 650; }
-    .work-meta { margin-bottom: 19px; color: var(--muted); font-size: 13px; }
-    .body-copy { color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .work-meta { margin-bottom: 19px; color: var(--muted); font-size: 14px; }
+    .body-copy { color: var(--muted); font-size: 16px; line-height: 1.8; }
     .fact-line { display: flex; flex-wrap: wrap; gap: 18px; margin: 25px 0; padding-block: 17px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .fact { flex: 1 1 130px; }
     .fact strong { display: block; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.04em; }
-    .fact span { color: var(--muted); font-size: 12px; }
+    .fact span { color: var(--muted); font-size: 13px; }
     details { margin-top: 18px; border-top: 1px solid var(--line); }
     summary { padding: 13px 0; cursor: pointer; font-size: 14px; font-weight: 550; }
     details .body-copy { padding-bottom: 10px; }
-    .poster { margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 5px 22px #2928240a; }
-    .poster img { display: block; width: 100%; max-height: 520px; object-fit: contain; object-position: top; }
-    .record { display: flex; justify-content: flex-end; margin-top: 13px; font-size: 13px; }
+    .research-cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 45px; align-items: start; }
+    .research-cols h4:first-child { margin-top: 0; }
+    .poster-block { margin: 44px 0 0; }
+    .poster { margin: 0; }
+    .poster a { display: block; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 5px 22px #2928240a; transition: transform .18s ease, box-shadow .18s ease; }
+    .poster a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px #29282414; }
+    .poster img { display: block; width: 100%; height: auto; }
+    .poster figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .poster figcaption a { display: inline; padding: 0; border: 0; box-shadow: none; background: none; color: var(--ink); font-size: 14px; }
+    .poster figcaption a:hover { transform: none; box-shadow: none; color: var(--accent); }
+    
     .workflow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 23px; padding: 16px 0; border-block: 1px solid var(--line); }
-    .workflow span { color: var(--ink); font-size: 13px; line-height: 1.4; }
+    .workflow span { color: var(--ink); font-size: 14px; line-height: 1.4; }
     .workflow b { color: var(--accent); font-size: 17px; font-weight: 400; }
     .project-list { border-top: 1px solid var(--line); }
     .project { display: grid; grid-template-columns: 180px minmax(0,1fr) auto; gap: 25px; align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line); }
     .project h3 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -.03em; }
-    .project p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .project a { font-size: 13px; white-space: nowrap; }
+    .project p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .project a { font-size: 14px; white-space: nowrap; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; }
-    .tags span { color: var(--muted); font-size: 11px; }
+    .tags span { color: var(--muted); font-size: 12px; }
     .tags span + span::before { content: "·"; margin-right: 12px; color: var(--accent); }
     .summit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
     .summit { padding-top: 22px; border-top: 1px solid var(--line); }
     .summit h3 { margin-bottom: 10px; font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
-    .summit .summit-meta { margin-bottom: 14px; color: var(--ink); font-size: 13px; }
-    .summit p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .summit .eyebrow { font-size: 10px; margin-bottom: 13px; }
+    .summit .summit-meta { margin-bottom: 14px; color: var(--ink); font-size: 14px; }
+    .summit p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .summit .eyebrow { font-size: 11px; margin-bottom: 13px; }
     .background { display: grid; grid-template-columns: 155px minmax(0,1fr); gap: 32px; border-top: 1px solid var(--line); }
     .background-group { padding-block: 23px; border-bottom: 1px solid var(--line); }
     .background-group h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 25px; font-weight: 400; letter-spacing: -.025em; }
-    .background-group p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .background-group p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
     .skills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px; margin-top: 23px; }
     .skill-group { padding-top: 13px; border-top: 1px solid var(--line); }
-    .skill-group h3 { margin-bottom: 10px; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; }
-    .skill-group p { font-size: 13px; line-height: 1.8; }
+    .skill-group h3 { margin-bottom: 10px; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+    .skill-group p { font-size: 14px; line-height: 1.8; }
     .contact { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 35px; padding-block: 14px; }
     .contact h2 { margin-bottom: 10px; font-size: clamp(36px, 5vw, 52px); }
-    .contact p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .contact p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
     .contact .eyebrow { margin-bottom: 14px; color: var(--accent-dark); }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
-    footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 23px 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 23px 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     footer p { margin: 0; }
     @media (max-width: 780px) {
       .wrap { width: min(calc(100% - 40px), var(--page)); }
@@ -127,14 +155,14 @@
       .nav { justify-content: flex-start; gap: 10px 17px; font-size: 12px; }
       .hero { grid-template-columns: 1fr; gap: 33px; padding-block: 62px 42px; }
       .hero-aside { display: grid; grid-template-columns: 75px 1fr; column-gap: 17px; align-items: center; padding: 0; border: 0; }
-      .hero-aside .orbit { width: 75px; height: 70px; margin: 0; grid-row: 1 / 4; }
+      .hero-aside .headshot { width: 75px; margin: 0; grid-row: 1 / 4; }
       .hero-aside .eyebrow { margin-bottom: 6px; }
       .hero-aside h2 { font-size: 22px; margin-bottom: 5px; }
       section { padding-block: 49px; }
       .section-head, .background { grid-template-columns: 1fr; gap: 12px; }
       .section-label { margin-top: 0; }
       .timeline-item { grid-template-columns: 1fr; gap: 9px; padding-bottom: 32px; }
-      .work-grid, .summit-grid { grid-template-columns: 1fr; gap: 29px; }
+      .work-grid, .summit-grid, .research-cols { grid-template-columns: 1fr; gap: 29px; }
       .project { grid-template-columns: 1fr; gap: 12px; }
       .project a { justify-self: start; }
       .skills { grid-template-columns: 1fr; gap: 16px; }
@@ -149,6 +177,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#top">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top">Evan Kinsel<span>.</span></a>
@@ -158,6 +187,7 @@
         <a href="#projects">Projects</a>
         <a href="#background">Background</a>
         <a href="#contact">Contact</a>
+        <a href="Evan-Kinsel-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </nav>
     </div>
   </header>
@@ -170,19 +200,13 @@
         <p class="intro">I’m an Applied Physics student working where hardware, measurement, and systems engineering meet. I enjoy building things, figuring out why they don’t work, and turning experimental results into something useful.</p>
         <p class="hero-meta">Morehouse College · Applied Physics &amp; Dual-Degree Engineering</p>
         <div class="actions">
-          <a class="button" href="#journey">View experience <span aria-hidden="true">↓</span></a>
+          <a class="button" href="Evan-Kinsel-Resume.pdf" target="_blank" rel="noopener">Resume (PDF) <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href="#journey">View experience</a>
           <a class="quiet-link" href="https://github.com/evankinsel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
       <aside class="hero-aside" aria-label="Next chapter">
-        <svg class="orbit" viewBox="0 0 120 104" fill="none" aria-hidden="true">
-          <ellipse cx="60" cy="52" rx="48" ry="19" stroke="currentColor" stroke-width="1.1" transform="rotate(-32 60 52)"/>
-          <ellipse cx="60" cy="52" rx="48" ry="19" stroke="currentColor" stroke-width="1.1" transform="rotate(32 60 52)"/>
-          <ellipse cx="60" cy="52" rx="48" ry="19" stroke="currentColor" stroke-width="1.1" transform="rotate(90 60 52)"/>
-          <circle cx="60" cy="52" r="4" fill="currentColor"/>
-          <circle cx="100" cy="27" r="3" fill="currentColor"/>
-          <circle cx="60" cy="100" r="2.5" fill="currentColor"/>
-        </svg>
+        <img class="headshot" src="evan-kinsel-headshot.webp" alt="Portrait of Evan Kinsel in a dark suit and red tie" width="600" height="750">
         <p class="eyebrow">Next chapter · Summer 2027</p>
         <h2>Incoming Systems Engineering Intern</h2>
         <p>General Dynamics Mission Systems<br>Manassas, Virginia</p>
@@ -272,34 +296,42 @@
           <span>Motion command</span><b aria-hidden="true">→</b><span>Sensor reading</span><b aria-hidden="true">→</b><span>Aligned data</span><b aria-hidden="true">→</b><span>Analysis & validation</span>
         </div>
       </article>
-      <div class="work-grid">
-        <article class="work-item">
-          <p class="eyebrow">Quantum optics · Morehouse</p>
-          <h3>Diode laser characterization & raw bit extraction</h3>
-          <p class="work-meta">405 nm diode laser · HBT measurement · Swabian Instruments time tagger</p>
-          <p class="body-copy">I swept laser drive current from 15 to 34 mA at 20, 25, and 30 °C, using a 50/50 beam splitter and two single-photon avalanche detectors. Repeated runs and laser-off baselines helped separate the measurement from setup drift and background counts.</p>
-          <div class="fact-line">
-            <div class="fact"><strong>64.14M</strong><span>raw bits evaluated</span></div>
-            <div class="fact"><strong>50.0033%</strong><span>observed fraction of ones</span></div>
-          </div>
-          <details>
-            <summary>More on the analysis and its limits</summary>
-            <div class="body-copy">
-              <p>I examined detection rates, second-order intensity correlations g²(τ), and interarrival-time distributions. Held-out prediction checks stayed close to 50% for the methods tested.</p>
-              <p>These results characterize this source and extraction procedure. Bit balance and the tested baselines do not establish cryptographic security or certify entropy.</p>
+      <article class="work-item">
+        <p class="eyebrow">Quantum optics · Morehouse</p>
+        <h3>Diode laser characterization & raw bit extraction</h3>
+        <p class="work-meta">405 nm diode laser · HBT measurement · Swabian Instruments time tagger</p>
+        <div class="research-cols">
+          <div>
+            <p class="body-copy">I swept laser drive current from 15 to 34 mA at 20, 25, and 30 °C, using a 50/50 beam splitter and two single-photon avalanche detectors. Repeated runs and laser-off baselines helped separate the measurement from setup drift and background counts.</p>
+            <div class="fact-line">
+              <div class="fact"><strong>64.14M</strong><span>raw bits evaluated</span></div>
+              <div class="fact"><strong>50.0033%</strong><span>observed fraction of ones</span></div>
             </div>
-          </details>
-          <h4>Upper-level optics laboratory manuals</h4>
-          <p class="body-copy">Alongside the research, I wrote laboratory manuals for the optics kit for students in HPHY 300-level courses and above. The Michelson interferometry and Hanbury Brown–Twiss guides connect the physics of light and quantum optics to practical experiments, with setup and alignment instructions, detector configuration, safety guidance, data collection, and analysis. I developed them to help junior and senior physics students understand both how to run the equipment and what their measurements mean.</p>
-        </article>
-        <div>
-          <figure class="poster">
-            <img src="evan-kinsel-hbt-poster-preview.webp" alt="Research poster: Thermal and Temporal Characterization of a 405 nm Diode Laser for Random Bit Generation" width="1800" height="1393" loading="lazy">
-          </figure>
-          <p class="record"><a href="https://doi.org/10.5281/zenodo.23651002" target="_blank" rel="noopener noreferrer">View the open-science record ↗</a></p>
+            <details>
+              <summary>More on the analysis and its limits</summary>
+              <div class="body-copy">
+                <p>I examined detection rates, second-order intensity correlations g²(τ), and interarrival-time distributions. Held-out prediction checks stayed close to 50% for the methods tested.</p>
+                <p>These results characterize this source and extraction procedure. Bit balance and the tested baselines do not establish cryptographic security or certify entropy.</p>
+              </div>
+            </details>
+          </div>
+          <div>
+            <h4>Upper-level optics laboratory manuals</h4>
+            <p class="body-copy">Alongside the research, I wrote laboratory manuals for the optics kit for students in HPHY 300-level courses and above. The Michelson interferometry and Hanbury Brown–Twiss guides connect the physics of light and quantum optics to practical experiments, with setup and alignment instructions, detector configuration, safety guidance, data collection, and analysis. I developed them to help junior and senior physics students understand both how to run the equipment and what their measurements mean.</p>
+          </div>
         </div>
-      </div>
-
+        <div class="poster-block">
+          <figure class="poster">
+            <a href="evan-kinsel-hbt-poster-preview.webp" target="_blank" rel="noopener" aria-label="Open the research poster at full size">
+              <img src="evan-kinsel-hbt-poster-preview.webp" alt="Research poster: Thermal and Temporal Characterization of a 405 nm Diode Laser for Random Bit Generation" width="1800" height="1393" loading="lazy">
+            </a>
+            <figcaption>
+              <span>Thermal and Temporal Characterization of a 405 nm Diode Laser for Random Bit Generation</span>
+              <a href="https://doi.org/10.5281/zenodo.23651002" target="_blank" rel="noopener noreferrer">View the open-science record ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
@@ -330,7 +362,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="community-title">
+    <section id="summits" aria-labelledby="community-title">
       <div class="section-head">
         <p class="section-label">Industry programs</p>
         <div>
@@ -374,6 +406,10 @@
             <p>Telecommunications Chairperson. I use outreach metrics to improve how we share events and engineering opportunities. Social engagement grew from approximately 2,300 to 3,700 interactions.</p>
           </article>
           <article class="background-group">
+            <h3>Interests</h3>
+            <p>Photography, capybaras, trying new food, sneakers, thrifting, and spending time with friends.</p>
+          </article>
+          <article class="background-group">
             <h3>Technical toolkit</h3>
             <div class="skills">
               <div class="skill-group"><h3>Hardware & CAD</h3><p>ESP32, Arduino, I²C sensors, stepper and servo controls, FDM/SLA printing, Onshape, Fusion 360</p></div>
@@ -385,17 +421,7 @@
       </div>
     </section>
 
-    <section id="interests" aria-labelledby="interests-title">
-      <div class="section-head">
-        <p class="section-label">Personal</p>
-        <div>
-          <h2 id="interests-title">Interests</h2>
-          <p class="section-lede">Photography, capybaras, trying new food, sneakers, thrifting, and spending time with friends.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
+        <section id="contact" aria-labelledby="contact-title">
       <div class="contact">
         <div>
           <p class="eyebrow">Contact</p>
