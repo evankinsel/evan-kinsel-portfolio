@@ -81,19 +81,20 @@
     .section-label { margin: 10px 0 0; }
     h2 { margin-bottom: 12px; font-family: var(--serif); font-size: clamp(35px, 4.8vw, 49px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
     .section-lede { max-width: 680px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .timeline { margin-left: 5px; padding-left: 30px; }
-    .timeline-item { position: relative; display: grid; grid-template-columns: 158px minmax(0,1fr); gap: 25px; padding: 0 0 39px; }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-item::before { position: absolute; top: 6px; left: -23px; z-index: 1; width: 11px; height: 11px; border-radius: 50%; background: #8793a6; content: ""; }
-    .timeline-item::after { position: absolute; top: 11px; left: -18px; width: 1px; height: 100%; background: var(--line); content: ""; }
-    .timeline-item:last-child::after { display: none; }
-    .timeline-item.incoming::before { background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
-    .timeline-date { color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .timeline-date span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
-    .incoming .timeline-date span { color: var(--accent-dark); }
-    .timeline-item h3 { margin-bottom: 6px; font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.035em; }
-    .timeline-role { margin-bottom: 11px; color: var(--ink); font-size: 15px; font-weight: 550; }
-    .timeline-item p:not(.timeline-role) { max-width: 650px; margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .cards { display: grid; gap: 16px; }
+    .card { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 32px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+    .card.incoming { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .logo { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 18px; overflow: hidden; border-radius: 14px; background: #fff; color: #14202f; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+    .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card-org { margin: 0 0 8px; font-family: var(--sans); font-size: 17px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+    .card-meta { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .pill { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-dark); font-size: 11px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+    .card-role { margin: 0 0 14px; font-family: var(--sans); font-size: 19px; font-weight: 650; letter-spacing: -.015em; line-height: 1.35; }
+    .card ul { margin: 0; padding: 0; list-style: none; }
+    .card li { position: relative; padding-left: 22px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .card li + li { margin-top: 9px; }
+    .card li::before { position: absolute; left: 2px; top: .05em; color: var(--accent); font-size: 12px; content: "◆"; }
+    .card li.highlight { color: var(--accent-dark); font-weight: 550; }
     .callout { display: block; margin-top: 14px; color: var(--accent-dark); font-size: 14px; font-weight: 550; line-height: 1.6; }
     .work-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 45px; align-items: start; }
     .work-item { padding-top: 23px; border-top: 1px solid var(--line); }
@@ -163,7 +164,8 @@
       section { padding-block: 49px; }
       .section-head, .background { grid-template-columns: 1fr; gap: 12px; }
       .section-label { margin-top: 0; }
-      .timeline-item { grid-template-columns: 1fr; gap: 9px; padding-bottom: 32px; }
+      .card { grid-template-columns: 1fr; gap: 20px; padding: 22px 20px; }
+      .logo { margin-bottom: 12px; }
       .work-grid, .summit-grid, .research-cols { grid-template-columns: 1fr; gap: 29px; }
       .project { grid-template-columns: 1fr; gap: 12px; }
       .project a { justify-self: start; }
@@ -229,40 +231,65 @@
           <p class="section-lede">From experimental hardware and quantum optics to systems engineering.</p>
         </div>
       </div>
-      <div class="timeline">
-        <article class="timeline-item incoming">
-          <div class="timeline-date">Summer 2027<span>Incoming</span></div>
+      <div class="cards">
+        <article class="card incoming">
           <div>
-            <h3>General Dynamics Mission Systems</h3>
-            <p class="timeline-role">Incoming Systems Engineering Intern · Manassas, Virginia</p>
-            <p>Returning to Northern Virginia for a summer internship in systems engineering.</p>
+            <div class="logo"><img src="logos/gdms.webp" alt="General Dynamics Mission Systems logo" width="224" height="224" loading="lazy"></div>
+            <span class="pill">Incoming</span>
+            <h3 class="card-org">General Dynamics Mission Systems</h3>
+            <p class="card-meta">Summer 2027<br>Manassas, Virginia</p>
+          </div>
+          <div>
+            <h4 class="card-role">Incoming Systems Engineering Intern</h4>
+            <ul>
+              <li>Returning to Northern Virginia for a summer internship in systems engineering.</li>
+            </ul>
           </div>
         </article>
-        <article class="timeline-item">
-          <div class="timeline-date">September 2026 - present<span>Undergraduate research</span></div>
+        <article class="card">
           <div>
-            <h3>M.O.R.E. Lab, Morehouse College</h3>
-            <p class="timeline-role">Undergraduate Research Assistant · Quantum optics</p>
-            <p class="body-copy">I conceived and led a study of a 405 nm diode laser with a two-detector Hanbury Brown–Twiss setup, connecting optical alignment and photon timing to analysis of raw bit streams. Alongside my research, I wrote optics-kit laboratory manuals for junior and senior physics students in HPHY 300-level courses and above.</p>
-            <span class="callout">Poster presented at Morehouse Fall 2026 STEM Research Symposium</span>
+            <div class="logo"><img src="logos/more-lab.webp" alt="M.O.R.E. Lab logo" width="224" height="224" loading="lazy"></div>
+            <h3 class="card-org">M.O.R.E. Lab, Morehouse College</h3>
+            <p class="card-meta">September 2026 – present<br>Atlanta, Georgia</p>
+          </div>
+          <div>
+            <h4 class="card-role">Undergraduate Research Assistant · Quantum optics</h4>
+            <ul>
+              <li>Conceived and led a study of a 405 nm diode laser with a two-detector Hanbury Brown–Twiss setup, connecting optical alignment and photon timing to analysis of raw bit streams.</li>
+              <li>Wrote optics-kit laboratory manuals for junior and senior physics students in HPHY 300-level courses and above.</li>
+              <li class="highlight">Poster presented at Morehouse Fall 2026 STEM Research Symposium</li>
+            </ul>
           </div>
         </article>
-        <article class="timeline-item">
-          <div class="timeline-date">June - August 2026<span>Hardware R&D</span></div>
+        <article class="card">
           <div>
-            <h3>QuantCAD LLC</h3>
-            <p class="timeline-role">Quantum Systems Engineering Intern · Chicago, Illinois</p>
-            <p class="body-copy">My internship spanned hardware testing, magnetic-field analysis, prototype manufacturing, and commercial assessment. I restored a calibration rig, contributed to gradient design, and supported thermal testing. I also wrote a market viability assessment for the SAMMY-T quantum magnetometer, worked on bill-of-materials optimization and procurement planning, and made small front-end GUI updates.</p>
-            <span class="callout">61% gradient improvement · 9,000+ thermal-test measurements</span>
+            <div class="logo"><img src="logos/quantcad.webp" alt="QuantCAD logo" width="224" height="224" loading="lazy"></div>
+            <h3 class="card-org">QuantCAD LLC</h3>
+            <p class="card-meta">June – August 2026<br>Chicago, Illinois</p>
+          </div>
+          <div>
+            <h4 class="card-role">Quantum Systems Engineering Intern</h4>
+            <ul>
+              <li>Spanned hardware testing, magnetic-field analysis, prototype manufacturing, and commercial assessment.</li>
+              <li>Restored a calibration rig, contributed to gradient design, and supported thermal testing.</li>
+              <li>Wrote a market viability assessment for the SAMMY-T quantum magnetometer, worked on bill-of-materials optimization and procurement planning, and made small front-end GUI updates.</li>
+              <li class="highlight">61% gradient improvement · 9,000+ thermal-test measurements</li>
+            </ul>
           </div>
         </article>
-        <article class="timeline-item">
-          <div class="timeline-date">August 2024 - May 2025<span>High school capstone</span></div>
+        <article class="card">
           <div>
-            <h3>Pothole repair robot</h3>
-            <p class="timeline-role">Gainesville High School · PLTW Honors Engineering</p>
-            <p>My capstone team designed and built an autonomous pothole repair robot. I contributed to design decisions, prototype testing, and a lower-cost build plan.</p>
-            <span class="callout">Projected build cost reduced 78.7%</span>
+            <div class="logo" aria-hidden="true">GHS</div>
+            <h3 class="card-org">Gainesville High School</h3>
+            <p class="card-meta">August 2024 – May 2025<br>PLTW Honors Engineering</p>
+          </div>
+          <div>
+            <h4 class="card-role">Capstone · Pothole repair robot</h4>
+            <ul>
+              <li>My capstone team designed and built an autonomous pothole repair robot.</li>
+              <li>Contributed to design decisions, prototype testing, and a lower-cost build plan.</li>
+              <li class="highlight">Projected build cost reduced 78.7%</li>
+            </ul>
           </div>
         </article>
       </div>
