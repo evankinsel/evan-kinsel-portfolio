@@ -9,6 +9,8 @@ A buildless, single-page portfolio for GitHub Pages. The site uses standard HTML
 - `evan-kinsel-headshot.webp` - hero portrait
 - `og-image.png` - 1200x630 link-preview card
 - `favicon.svg` - site icon
+- `404.html` - custom not-found page
+- `sitemap.xml`, `robots.txt` - search-engine files
 - `Evan-Kinsel-Resume.pdf` - resume linked from the nav and hero (replace the file to update it)
 
 ## GitHub Pages
